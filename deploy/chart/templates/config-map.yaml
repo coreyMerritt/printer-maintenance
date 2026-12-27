@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Chart.Name }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/name: {{ .Chart.Name }}
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    app.kubernetes.io/version: {{ .Chart.AppVersion | quote }}
+    app.kubernetes.io/managed-by: {{ .Release.Service }}
+data:
+  PRINTER_MAINTENANCE_BITMAP_IMAGE_DIRECTORY: {{ .Values.bitmapImages.mountPath | quote }}
+  PRINTER_MAINTENANCE_COMPLETED_BITMAP_IMAGE_DIRECTORY: {{ printf "%s/completed" .Values.bitmapImages.mountPath | quote }}
+  PRINTER_MAINTENANCE_ERRORED_BITMAP_IMAGE_DIRECTORY: {{ printf "%s/errored" .Values.bitmapImages.mountPath | quote }}
+  PRINTER_MAINTENANCE_PRINTER_ADDRESS: {{ .Values.printer.address | quote }}
+  PRINTER_MAINTENANCE_PRINTER_NAME: {{ .Values.printer.name | quote }}
