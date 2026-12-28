@@ -1,2 +1,5 @@
 # Wildcard Matches
 *.log
+
+# Rendered Kubernetes secrets (templates are committed, rendered output is not)
+secret.*.yaml

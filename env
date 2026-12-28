@@ -1,3 +1,0 @@
-export PRINTER_NAME="EPSON_ET_2760_Series"
-export PRINTER_ADDRESS="shared-printer.lan"
-export BITMAP_IMAGE_DIRECTORY="/printer-maintenance-items"

@@ -2,8 +2,6 @@ FROM alpine:3.24.1
 
 WORKDIR /opt
 
-COPY * ./
-
 RUN apk add \
   --no-cache \
   # General
@@ -19,5 +17,8 @@ RUN apk add \
   libwebp-tools \
   # Allows "date" to utilize the TZ env var
   tzdata
+
+COPY scripts/printer-maintenance.sh ./printer-maintenance.sh
+COPY EPSON_ET_2760_Series.ppd ./EPSON_ET_2760_Series.ppd
 
 CMD ["bash", "./printer-maintenance.sh"]
