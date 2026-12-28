@@ -1,0 +1,4 @@
+# Only the files the image needs are sent to the daemon
+*
+!scripts/printer-maintenance.sh
+!EPSON_ET_2760_Series.ppd
