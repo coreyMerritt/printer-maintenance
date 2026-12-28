@@ -70,6 +70,8 @@ docker network create "$NETWORK_NAME" >/dev/null
 NETWORK_CREATED="true"
 
 # Fake IPP printer: ippeveprinter on 631 (TLS), resource /ipp/print, keeps spooled jobs
+# Single quoted on purpose: it expands inside the fake printer container
+# shellcheck disable=SC2016
 FAKE_PRINTER_COMMAND='
 set -e
 if ! command -v ippeveprinter >/dev/null 2>&1 || ! command -v avahi-daemon >/dev/null 2>&1; then
@@ -82,7 +84,7 @@ dbus-daemon --system --fork
 avahi-daemon --daemonize --no-drop-root --no-rlimits
 sleep 2
 # ippeveprinter binds by resolving -n for IPv4 and IPv6; Docker DNS only answers for IPv4
-echo "::1 fake-printer.test" >> /etc/hosts
+echo ":: fake-printer.test" >> /etc/hosts
 exec ippeveprinter -K /keys -d /spool -k -n fake-printer.test -p 631 -f image/jpeg,image/urf -m ET-2760 "Fake Printer"
 '
 STARTED_CONTAINERS+=("$FAKE_PRINTER_NAME")
