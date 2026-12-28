@@ -6,14 +6,22 @@ RUN apk add \
   --no-cache \
   # General
   bash \
+  # Root certificates for HTTPS to the meme API and image hosts
+  ca-certificates \
   # Supports better datetime rendering
   coreutils \
   # Scheduler for cups & printer tools
   cups \
   # Stops the job from printing 92 pages of encoded garbage (rip 92 sheets of paper)
   cups-filters \
+  # Downloads the weekly meme
+  curl \
+  # Font for the date stamp on every print
+  font-dejavu \
   # Used to convert bitmap images to expected format
   imagemagick \
+  # Reads the meme API's JSON
+  jq \
   libwebp-tools \
   # Allows "date" to utilize the TZ env var
   tzdata

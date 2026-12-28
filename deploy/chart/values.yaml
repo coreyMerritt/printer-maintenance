@@ -25,6 +25,11 @@ printer:
   name: EPSON_ET_2760_Series
   address: shared-printer.lan
 
+# Where the weekly meme comes from when the image directory is empty (a Lemmy instance over HTTPS).
+meme:
+  apiUrl: https://lemmy.world
+  community: memes
+
 bitmapImages:
   # Where the NFS share is mounted inside the container.
   mountPath: /printer-maintenance-bitmap-images
