@@ -55,12 +55,9 @@ else
   docker build -t "$TEST_IMAGE" .
 fi
 
-# Use the image under test as the fake printer host only if it ships ippeveprinter
-if docker run --rm --entrypoint sh "$TEST_IMAGE" -c 'command -v ippeveprinter >/dev/null 2>&1'; then
-  FAKE_PRINTER_IMAGE="$TEST_IMAGE"
-else
-  FAKE_PRINTER_IMAGE="ubuntu:24.04"
-fi
+# The fake printer runs on Ubuntu (Alpine ships ippeveprinter without avahi-daemon). It installs its
+# packages at start; PRINTER_MAINTENANCE_TEST_FAKE_PRINTER_IMAGE can name a prepared image instead.
+FAKE_PRINTER_IMAGE="${PRINTER_MAINTENANCE_TEST_FAKE_PRINTER_IMAGE:-ubuntu:24.04}"
 info "Fake printer image: ${FAKE_PRINTER_IMAGE}"
 
 # Generate a test image with the image under test (it ships ImageMagick)
