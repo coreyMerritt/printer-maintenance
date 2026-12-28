@@ -72,7 +72,7 @@ if ! docker push "$image"; then
   echo "Push failed; logging in to ${REGISTRY} and retrying once."
   # Keep the secret out of the trace
   set +x
-  token="$(op read op://personal-cli/github/token)"
+  token="$(op read op://personal-cli/printer-maintenance/GHCR)"
   printf '%s' "$token" | docker login "$REGISTRY" --username "$REGISTRY_USER" --password-stdin
   unset token
   set -x
