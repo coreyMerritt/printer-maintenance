@@ -5,7 +5,7 @@ A weekly container job that prints one image on an Epson ET-2760 through CUPS so
 ## How it works
 
 1. Starts a local CUPS scheduler and registers the printer at `ipps://<address>:631/ipp/print` using the bundled PPD (`EPSON_ET_2760_Series.ppd`).
-2. Takes the newest file in the image directory and converts it to JPEG with ImageMagick.
+2. Takes the newest file in the image directory and converts it to JPEG with ImageMagick. Only the first frame of animated images is printed.
 3. Sends it to the printer and waits up to 120 seconds for the job to leave the queue.
    - Success: the image is moved to the completed directory.
    - Timeout: queued jobs are cancelled, the printer is re-enabled, and the image is moved to the errored directory.
