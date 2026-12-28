@@ -146,7 +146,7 @@ def post(name, path, score, nsfw=False):
 LISTINGS = {
     "happy": [
         post("Runner up", "/third.png", 5),
-        post("Hello, World! $(touch /tmp/pwned) ../../etc", "/winner.png", 50),
+        post("Hello, World! $(touch /tmp/pwned) ../../etc", "/winner.png?size=[1-3]{a,b}", 50),
     ],
     # Deliberately out of order: the script has to sort by score
     "skips": [
@@ -306,6 +306,8 @@ cmp "$completed_file" "$TMP_DIR/www/winner.png" || fail "case two: completed mem
 jobs_after="$(fake_printer_job_count)"
 [[ "$jobs_after" -eq $((jobs_before + 1)) ]] || fail "case two: expected 1 new job (${jobs_before} -> ${jobs_after})"
 [[ "$(api_call_count)" -eq $((calls_before + 1)) ]] || fail "case two: expected exactly 1 API call"
+[[ "$(docker logs "$MEME_SERVER_NAME" 2>&1 | grep -c 'GET /winner.png')" -eq 1 ]] \
+  || fail "case two: brackets in the post URL were expanded into several requests"
 info "Case two passed: meme fetched, printed once, original kept in completed/"
 
 # The stamp: on the received print, the plain red meme has white text bottom-right and nowhere else

@@ -126,8 +126,9 @@ function checkPrinterReachable() {
 }
 
 # HTTPS only (redirects too), bounded in time and size. Everything it downloads is untrusted.
+# --globoff: brackets and braces in a post URL must not expand into many requests.
 function fetchUrl() {
-  curl --fail --silent --show-error --location \
+  curl --fail --silent --show-error --location --globoff \
     --proto '=https' --proto-redir '=https' \
     --connect-timeout 10 --max-time 60 --max-filesize "$MEME_MAX_BYTES" \
     --retry 3 --retry-connrefused --retry-max-time 90 \
