@@ -1,0 +1,42 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{ .Chart.Name }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/name: {{ .Chart.Name }}
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    app.kubernetes.io/version: {{ .Chart.AppVersion | quote }}
+    app.kubernetes.io/managed-by: {{ .Release.Service }}
+spec:
+  schedule: {{ .Values.schedule | quote }}
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        spec:
+          containers:
+            - name: {{ .Chart.Name }}
+              image: {{ printf "%s:%s" .Values.image.repository (.Values.image.tag | default .Chart.AppVersion) | quote }}
+              env:
+                - name: TZ
+                  value: {{ .Values.timeZone | quote }}
+              envFrom:
+                - configMapRef:
+                    name: {{ .Chart.Name }}
+              resources:
+                {{- toYaml .Values.resources | nindent 16 }}
+              volumeMounts:
+                - name: {{ .Chart.Name }}-bitmap-images
+                  mountPath: {{ .Values.bitmapImages.mountPath | quote }}
+          imagePullSecrets:
+            - name: {{ .Values.imagePullSecretName }}
+          restartPolicy: OnFailure
+          volumes:
+            - name: {{ .Chart.Name }}-bitmap-images
+              nfs:
+                server: {{ .Values.bitmapImages.nfs.server | quote }}
+                path: {{ .Values.bitmapImages.nfs.path | quote }}

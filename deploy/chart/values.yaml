@@ -1,0 +1,33 @@
+# Image tag defaults to .Chart.AppVersion when left empty.
+image:
+  repository: ghcr.io/coreymerritt/printer-maintenance
+  tag: ""
+
+# Cron schedule for the maintenance job (Sundays 15:00). No spec.timeZone is set, so the schedule
+# uses the cluster controller's time zone. timeZone below only affects log timestamps.
+schedule: "0 15 * * 0"
+
+# Exported as the TZ env var in the container.
+timeZone: "America/New_York"
+
+# Name of an existing docker-registry Secret in the release namespace (not managed by this chart).
+imagePullSecretName: ghcr
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 512Mi
+  limits:
+    cpu: 500m
+    memory: 1Gi
+
+printer:
+  name: EPSON_ET_2760_Series
+  address: shared-printer.lan
+
+bitmapImages:
+  # Where the NFS share is mounted inside the container.
+  mountPath: /printer-maintenance-bitmap-images
+  nfs:
+    server: nfs-server.lan
+    path: /misc/prod-data/live/printer-maintenance-bitmap-images
