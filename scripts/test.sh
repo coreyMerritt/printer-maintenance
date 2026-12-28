@@ -81,6 +81,8 @@ mkdir -p /run/dbus /keys /spool
 dbus-daemon --system --fork
 avahi-daemon --daemonize --no-drop-root --no-rlimits
 sleep 2
+# ippeveprinter binds by resolving -n for IPv4 and IPv6; Docker DNS only answers for IPv4
+echo "::1 fake-printer.test" >> /etc/hosts
 exec ippeveprinter -K /keys -d /spool -k -n fake-printer.test -p 631 -f image/jpeg,image/urf -m ET-2760 "Fake Printer"
 '
 STARTED_CONTAINERS+=("$FAKE_PRINTER_NAME")
