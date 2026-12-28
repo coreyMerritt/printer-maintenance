@@ -56,4 +56,4 @@ Runs shellcheck on `scripts/*.sh`, then `helm lint` and `helm template` if `depl
 
 Deploys the Helm chart in `deploy/chart` to the `printer` namespace. The CronJob runs Sundays at 15:00 in the cluster's cron time zone.
 
-Image pulls from GHCR use the 1Password reference `op://personal-cli/github/token`.
+The 1Password reference `op://personal-cli/printer-maintenance/GHCR` is used for GHCR image pulls and, if the first push fails, for the release login. It needs `read:packages` and `write:packages` scopes.
