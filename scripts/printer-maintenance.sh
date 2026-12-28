@@ -46,9 +46,9 @@ function convertBitmapImage() {
   printable_path="/tmp/printer-meme-$(date +%s)-$$.jpg"
   info "Converting to a printable format: ${newest_file_path} -> ${printable_path}"
   if command -v magick >/dev/null 2>&1; then
-    magick "$newest_file_path" -colorspace sRGB -interlace none "$printable_path"
+    magick "${newest_file_path}[0]" -colorspace sRGB -interlace none "$printable_path"
   else
-    convert "$newest_file_path" -colorspace sRGB -interlace none "$printable_path"
+    convert "${newest_file_path}[0]" -colorspace sRGB -interlace none "$printable_path"
   fi
 }
 

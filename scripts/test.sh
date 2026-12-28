@@ -162,6 +162,23 @@ jobs_after="$(fake_printer_job_count)"
 [[ "$jobs_before" -eq "$jobs_after" ]] || fail "case two: fake printer job count changed (${jobs_before} -> ${jobs_after})"
 info "Case two passed: empty directory exits 0 and prints nothing"
 
+# Case 3: a multi-frame GIF is printed once
+CASE_THREE="$TMP_DIR/case-three"
+mkdir -p "$CASE_THREE/images"
+docker run --rm --entrypoint sh -v "$CASE_THREE/images:/out" "$TEST_IMAGE" \
+  -c 'if command -v magick >/dev/null 2>&1; then magick -size 320x240 xc:red xc:green xc:blue /out/animated.gif; else convert -size 320x240 xc:red xc:green xc:blue /out/animated.gif; fi'
+[[ -s "$CASE_THREE/images/animated.gif" ]] || fail "could not generate animated test image"
+jobs_before="$(fake_printer_job_count)"
+run_printer_maintenance "$CASE_THREE"
+[[ "$RUN_EXIT_CODE" -eq 0 ]] || { cat "$RUN_LOG_FILE" >&2; fail "case three exited ${RUN_EXIT_CODE}"; }
+completed_count="$(find "$CASE_THREE/completed" -mindepth 1 -maxdepth 1 -type f | wc -l)"
+[[ "$completed_count" -eq 1 ]] || fail "case three: expected 1 completed image, found ${completed_count}"
+errored_count="$(find "$CASE_THREE/errored" -mindepth 1 -maxdepth 1 | wc -l)"
+[[ "$errored_count" -eq 0 ]] || fail "case three: expected errored/ to be empty, found ${errored_count}"
+jobs_after="$(fake_printer_job_count)"
+[[ "$jobs_after" -eq $((jobs_before + 1)) ]] || fail "case three: expected 1 new job (${jobs_before} -> ${jobs_after})"
+info "Case three passed: animated GIF printed once"
+
 if [[ "$TEST_IMAGE_BUILT_HERE" == "true" ]]; then
   docker rmi "$TEST_IMAGE" >/dev/null 2>&1 || true
 fi
