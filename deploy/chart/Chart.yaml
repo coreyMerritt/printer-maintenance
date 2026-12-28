@@ -2,5 +2,5 @@ apiVersion: v2
 name: printer-maintenance
 description: CronJob that runs printer maintenance against the shared network printer.
 type: application
-version: 3.0.1
-appVersion: "3.0.1"
+version: 3.1.0
+appVersion: "3.1.0"
