@@ -3,7 +3,8 @@ image:
   repository: ghcr.io/coreymerritt/printer-maintenance
   tag: ""
 
-# Cron schedule for the maintenance job (UTC cron fields, Sundays 15:00 in TZ below).
+# Cron schedule for the maintenance job (Sundays 15:00). No spec.timeZone is set, so the schedule
+# uses the cluster controller's time zone. timeZone below only affects log timestamps.
 schedule: "0 15 * * 0"
 
 # Exported as the TZ env var in the container.

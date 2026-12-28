@@ -29,6 +29,12 @@ if (( helm_major < MIN_HELM_MAJOR )) || (( helm_major == MIN_HELM_MAJOR && helm_
   exit 1
 fi
 
+# Helm 4.0 does not pass --force-conflicts through on a first "upgrade --install"
+if (( helm_major == 4 && helm_minor < 1 )); then
+  echo "ERROR: helm 4.1+ is required for Helm 4 (found ${helm_version})." >&2
+  exit 1
+fi
+
 # Helm 4 requires --force-conflicts to take over fields owned by a previous manager
 extra_helm_args=()
 if (( helm_major >= 4 )); then
